@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout canceled — Blacklock{% endblock %}
+{% block meta_description %}Your Blacklock checkout was canceled. No charge was made.{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .result-page{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      min-height: min(76vh, 680px);
+      padding: 32px 0 48px;
+    }
+    .result-card{
+      width: 100%;
+      max-width: 480px;
+      padding: 44px 36px 38px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(14, 14, 16, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      animation: card-in 0.65s var(--ease-out) both;
+    }
+    @keyframes card-in{
+      from{ opacity: 0; transform: translateY(16px) scale(0.98); }
+      to{ opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .result-kicker{
+      display:inline-flex;
+      align-items:center;
+      padding: 8px 14px;
+      border-radius: var(--btn-radius);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(253, 186, 116, 0.96);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      background: rgba(249, 115, 22, 0.08);
+      margin-bottom: 16px;
+    }
+    .result-card h1{
+      margin: 0 0 12px;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+    .result-lead{
+      margin: 0 0 32px;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .result-actions{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .result-actions .btn{ min-width: 170px; }
+    @media (max-width: 520px){
+      .result-card{ padding: 32px 22px 28px; }
+      .result-card h1{ font-size: 1.65rem; }
+      .result-actions{ flex-direction: column; }
+      .result-actions .btn{ width: 100%; }
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div class="result-page">
+    <div class="result-card">
+      <div class="result-kicker">No charge</div>
+      <h1>Checkout canceled</h1>
+      <p class="result-lead">
+        You left before completing payment. Nothing was charged. Pick a plan again whenever you’re ready.
+      </p>
+      <div class="result-actions">
+        <a class="btn btn--primary" href="{% url 'home' %}">Back to products</a>
+        <a class="btn" href="{% url 'home' %}">Try again</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

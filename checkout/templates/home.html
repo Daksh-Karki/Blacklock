@@ -1,0 +1,819 @@
+{% extends "base.html" %}
+
+{% block title %}Blacklock — Products{% endblock %}
+{% block meta_description %}Browse Blacklock products and choose a purchase or subscription plan.{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .hero{
+      position: relative;
+      padding: 56px 0 32px;
+      text-align: center;
+      isolation: isolate;
+    }
+    .hero__orb{
+      position: absolute;
+      z-index: -1;
+      filter: blur(80px);
+      opacity: 0.5;
+      pointer-events: none;
+      border-radius: 50%;
+    }
+    .hero__orb--a{
+      top: -120px;
+      left: 8%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(249,115,22,0.35) 0%, rgba(249,115,22,0) 70%);
+    }
+    .hero__orb--b{
+      top: 40px;
+      right: 6%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(244,63,94,0.22) 0%, rgba(244,63,94,0) 70%);
+    }
+    .hero__kicker{
+      display:inline-flex;
+      gap: 10px;
+      align-items:center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(249, 115, 22, 0.32);
+      background: rgba(249, 115, 22, 0.1);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(253, 186, 116, 0.98);
+      margin: 0 auto 22px;
+    }
+    .hero__kicker .dot{
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 4px rgba(249,115,22,0.18);
+    }
+    .hero h1{
+      margin: 0 auto 18px;
+      max-width: 18ch;
+      font-size: clamp(2.2rem, 4.4vw + 0.5rem, 4.4rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      color: #fafafa;
+    }
+    .hero h1 .accent{
+      background: linear-gradient(90deg, var(--brand-soft), var(--brand) 60%, var(--brand-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero__lead{
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1rem, 0.6vw + 0.9rem, 1.18rem);
+      line-height: 1.65;
+      max-width: 58ch;
+    }
+    .hero__cta{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 0;
+    }
+    .hero__cta .btn{ min-height: 48px; padding: 12px 22px; font-size: 14.5px; }
+    .hero__signals{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px 32px;
+      margin: 36px 0 0;
+      color: var(--subtle);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .hero__signal{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero__signal::before{
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(249,115,22,0.85);
+    }
+
+    .section{ margin-top: 72px; scroll-margin-top: 100px; }
+    .section__head{
+      max-width: 720px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+    .section__head .eyebrow{
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brand-soft);
+      margin-bottom: 12px;
+    }
+    .section__head h2{
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 1.6vw + 1rem, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+    .section__head p{
+      margin: 0 auto;
+      max-width: 56ch;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .features{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .feature{
+      position: relative;
+      padding: 24px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(165deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.015) 65%, rgba(0,0,0,0.18) 100%);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+    }
+    .feature:hover{
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,0.16);
+    }
+    .feature__num{
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--brand-soft);
+      margin-bottom: 14px;
+    }
+    .feature__title{
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fafafa;
+    }
+    .feature__desc{
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    @media (max-width: 900px){
+      .features{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px){
+      .features{ grid-template-columns: 1fr; }
+    }
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .card.product{
+      position: relative;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(165deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 50%, rgba(0,0,0,0.12) 100%);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+    }
+    .card.product:hover{
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.16);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.38);
+    }
+    .card__body{
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+    .card__title{
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+    }
+    .card__desc-wrap{
+      margin: 0 0 20px;
+      flex: 1;
+      min-height: 0;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .card__desc{
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.68);
+      white-space: normal;
+    }
+    .card__footer{
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .option-label{
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin: 0 0 10px;
+    }
+    .price > .price__panel{
+      min-width: 0;
+      transition: opacity 0.2s ease, transform 0.22s var(--ease-out);
+    }
+    .price > .price__panel.is-plan-switching{
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .price > .price__panel.is-plan-entering{
+      animation: pricePlanEnter 0.42s var(--ease-out) both;
+    }
+    @keyframes pricePlanEnter{
+      from{
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .pillrow{
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 18px;
+      padding: 5px;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(0,0,0,0.62);
+    }
+    .pill-spotlight{
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      box-sizing: border-box;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.28);
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      opacity: 0;
+    }
+    .pillrow--spotlight-motion .pill-spotlight{
+      transition:
+        left 0.34s var(--ease-out),
+        top 0.34s var(--ease-out),
+        width 0.34s var(--ease-out),
+        height 0.34s var(--ease-out),
+        opacity 0.2s ease;
+    }
+    @media (prefers-reduced-motion: reduce){
+      .pillrow--spotlight-motion .pill-spotlight{
+        transition: opacity 0.15s ease;
+      }
+    }
+    .pill{
+      position: relative;
+      z-index: 1;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 10px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+      user-select: none;
+      text-align: center;
+    }
+    .pill:hover{
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.9);
+    }
+    .pill[aria-pressed="true"]{
+      background: transparent;
+      border-color: transparent;
+      color: #fff;
+    }
+    .pill[aria-pressed="true"]:hover{
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+    .price{
+      display:flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .price__label{
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 4px;
+    }
+    .price__value{
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .price__value .currency{
+      font-size: 0.55em;
+      font-weight: 700;
+      opacity: 0.75;
+      margin-right: 2px;
+    }
+    .price__meta{
+      color: var(--subtle);
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    .price .btn--primary{
+      flex-shrink: 0;
+      padding: 10px 18px;
+      min-height: 42px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .empty-showcase{
+      grid-column: 1 / -1;
+      border-radius: 22px;
+      border: 1px dashed rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.03);
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .empty-showcase h3{
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .empty-showcase p{
+      margin: 0 auto;
+      max-width: 44ch;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .empty-showcase a{
+      color: var(--brand-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .faq{
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq__item{
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+      overflow: hidden;
+      transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+    }
+    .faq__item[open]{
+      border-color: rgba(249,115,22,0.32);
+      background: linear-gradient(165deg, rgba(249,115,22,0.05) 0%, rgba(255,255,255,0.01) 100%);
+    }
+    .faq__item summary{
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .faq__item summary::-webkit-details-marker{ display: none; }
+    .faq__item summary::after{
+      content: "+";
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--brand-soft);
+      transition: transform 0.25s var(--ease-out);
+    }
+    .faq__item[open] summary::after{
+      transform: rotate(45deg);
+    }
+    .faq__body{
+      padding: 0 22px 20px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1200px){
+      .cards{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px){
+      .section{ margin-top: 56px; }
+      .cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .hero{ padding: 40px 0 24px; }
+      .hero__orb--a{ width: 260px; height: 260px; top: -60px; left: -40px; }
+      .hero__orb--b{ width: 220px; height: 220px; top: 30px; right: -40px; }
+      .hero__signals{ gap: 16px 22px; margin-top: 28px; }
+      .features{ gap: 14px; }
+      .feature{ padding: 20px 18px; }
+    }
+    @media (max-width: 640px){
+      .section{ margin-top: 44px; scroll-margin-top: 80px; }
+      .section__head{ margin-bottom: 26px; }
+      .section__head h2{ font-size: clamp(1.5rem, 5vw + 0.6rem, 2rem); }
+      .hero{ padding: 28px 0 18px; }
+      .hero__kicker{ font-size: 10.5px; padding: 7px 12px; letter-spacing: 0.16em; }
+      .hero h1{ margin-bottom: 14px; }
+      .hero__lead{ font-size: 0.98rem; }
+      .hero__cta{ flex-direction: column; align-items: stretch; gap: 10px; margin-top: 22px; }
+      .hero__cta .btn{ width: 100%; min-height: 46px; }
+      .hero__signals{
+        gap: 10px 18px;
+        margin-top: 22px;
+        font-size: 12px;
+      }
+      .cards{ grid-template-columns: 1fr; gap: 16px; }
+      .card__body{ padding: 20px 18px 22px; }
+      .card__title{ font-size: 1.1rem; }
+      .card__desc-wrap{ padding: 12px 14px; }
+      .pill{ padding: 9px 8px; font-size: 12px; }
+      .price{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .price .btn--primary{ width: 100%; }
+      .faq__item summary{ padding: 16px 18px; font-size: 0.96rem; }
+      .faq__body{ padding: 0 18px 18px; font-size: 0.92rem; }
+    }
+    @media (max-width: 380px){
+      .pillrow{ padding: 4px; gap: 4px; }
+      .pill{ padding: 8px 6px; font-size: 11.5px; }
+      .price__value{ font-size: 1.5rem; }
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <section class="hero" aria-label="Intro">
+    <span class="hero__orb hero__orb--a" aria-hidden="true"></span>
+    <span class="hero__orb hero__orb--b" aria-hidden="true"></span>
+
+    <span class="hero__kicker"><span class="dot"></span>Premium digital products · NZD pricing</span>
+    <h1>Lock in the tools your team needs. <span class="accent">Pay once or subscribe.</span></h1>
+    <p class="hero__lead">
+      Blacklock packages premium digital products with flexible billing — buy outright,
+      pay monthly, or save with annual. Secure checkout, instant access, cancel anytime.
+    </p>
+
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="#pricing">See pricing</a>
+      <a class="btn" href="#features">How it works</a>
+    </div>
+
+    <div class="hero__signals" aria-label="Trust signals">
+      <span class="hero__signal">Encrypted checkout</span>
+      <span class="hero__signal">Cancel anytime</span>
+      <span class="hero__signal">Instant delivery</span>
+      <span class="hero__signal">NZD billing</span>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-label="Why Blacklock">
+    <div class="section__head">
+      <span class="eyebrow">Why Blacklock</span>
+      <h2>Built for teams that move fast.</h2>
+      <p>Three reasons customers choose Blacklock over juggling separate licenses, invoices, and renewals.</p>
+    </div>
+
+    <div class="features">
+      <article class="feature">
+        <span class="feature__num">01 · Flexible billing</span>
+        <h3 class="feature__title">One-time, monthly, or yearly.</h3>
+        <p class="feature__desc">
+          Pick the cycle that fits your budget on every product. Switch any time before checkout — the price updates instantly.
+        </p>
+      </article>
+      <article class="feature">
+        <span class="feature__num">02 · Secure payments</span>
+        <h3 class="feature__title">Encrypted checkout, end-to-end.</h3>
+        <p class="feature__desc">
+          Card details never touch our servers. Every payment runs through a PCI-compliant, fully encrypted checkout flow.
+        </p>
+      </article>
+      <article class="feature">
+        <span class="feature__num">03 · Instant access</span>
+        <h3 class="feature__title">Live the moment you pay.</h3>
+        <p class="feature__desc">
+          Successful checkouts unlock your purchase immediately. Subscriptions renew automatically — no manual reminders, no surprises.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-label="Pricing">
+    <div class="section__head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Pick a plan that fits how you buy.</h2>
+      <p>Every product offers the same three billing options. Choose one-time for a clean purchase, or subscribe and save with yearly.</p>
+    </div>
+
+    <div class="cards" id="products">
+      {% for product in products %}
+        <article
+          class="card product"
+          data-product-id="{{ product.id }}"
+          data-product-name="{{ product.name|escape }}"
+          {% for plan in product.price_plans.all %}
+            data-{{ plan.plan_type }}-cents="{{ plan.amount_cents }}"
+            data-{{ plan.plan_type }}-plan-id="{{ plan.id }}"
+          {% endfor %}
+        >
+          <div class="card__body">
+            <div class="card__title">{{ product.name }}</div>
+
+            {% if product.description %}
+              <div class="card__desc-wrap">
+                <div class="card__desc">{{ product.description|linebreaksbr }}</div>
+              </div>
+            {% else %}
+              <div class="card__desc-wrap">
+                <p class="card__desc" style="margin:0;font-style:italic;opacity:0.75;">A short description helps buyers decide. Add one from admin.</p>
+              </div>
+            {% endif %}
+
+            <div class="card__footer">
+              <p class="option-label">Billing cycle</p>
+              <div class="pillrow" role="group" aria-label="Plan selection">
+                <span class="pill-spotlight" aria-hidden="true"></span>
+                <button class="pill plan-pill" type="button" data-plan="one_time" aria-pressed="true">One-time</button>
+                <button class="pill plan-pill" type="button" data-plan="monthly" aria-pressed="false">Monthly</button>
+                <button class="pill plan-pill" type="button" data-plan="yearly" aria-pressed="false">Yearly</button>
+              </div>
+
+              <div class="price">
+                <div class="price__panel">
+                  <div class="price__label">Your price</div>
+                  <div class="price__value"><span class="currency">$</span><span class="js-price">0</span></div>
+                  <div class="price__meta js-price-meta">NZD, billed once</div>
+                </div>
+                <button class="btn btn--primary js-checkout" type="button">Checkout</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-showcase">
+          <h3>Plans coming soon</h3>
+          <p>
+            Our catalog is being updated. Check back shortly, or
+            <a href="/admin/">sign in</a> to add products.
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-label="Frequently asked questions">
+    <div class="section__head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered.</h2>
+      <p>Everything you’d normally email support about — covered here.</p>
+    </div>
+
+    <div class="faq">
+      <details class="faq__item">
+        <summary>Can I switch between one-time and a subscription later?</summary>
+        <div class="faq__body">
+          Yes. Each product offers all three options on the card. If your needs change, start a new checkout
+          with the cycle that suits you — we don’t lock you into anything.
+        </div>
+      </details>
+      <details class="faq__item">
+        <summary>How are subscriptions billed?</summary>
+        <div class="faq__body">
+          Subscriptions renew automatically at the start of each billing cycle. You can cancel any time
+          and keep access until the current period ends.
+        </div>
+      </details>
+      <details class="faq__item">
+        <summary>Is my payment information safe?</summary>
+        <div class="faq__body">
+          Card details are entered into a secure, hosted checkout — they never touch Blacklock’s servers.
+          Payments are PCI-compliant and encrypted in transit.
+        </div>
+      </details>
+      <details class="faq__item">
+        <summary>Which currencies and payment methods are supported?</summary>
+        <div class="faq__body">
+          Prices are shown in NZD. Major credit cards and local wallets are supported,
+          with automatic currency conversion handled at checkout.
+        </div>
+      </details>
+      <details class="faq__item">
+        <summary>What happens after I pay?</summary>
+        <div class="faq__body">
+          You’re redirected back to Blacklock and the purchase is recorded against your email. For subscriptions,
+          your access stays active for as long as the plan is current.
+        </div>
+      </details>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    function centsToDollars(cents) {
+      const v = Number(cents || 0) / 100.0;
+      return v.toFixed(v % 1 === 0 ? 0 : 2);
+    }
+
+    function planMeta(plan) {
+      if (plan === "monthly") return "NZD, billed monthly";
+      if (plan === "yearly") return "NZD, billed yearly";
+      return "NZD, billed once";
+    }
+
+    function priceFor($product, plan) {
+      if (plan === "monthly") return $product.data("monthly-cents");
+      if (plan === "yearly") return $product.data("yearly-cents");
+      return $product.attr("data-one_time-cents");
+    }
+
+    function pricePlanIdFor($product, plan) {
+      if (plan === "monthly") return $product.attr("data-monthly-plan-id");
+      if (plan === "yearly") return $product.attr("data-yearly-plan-id");
+      return $product.attr("data-one_time-plan-id");
+    }
+
+    function positionSpotlight($product) {
+      const row = $product.find(".pillrow")[0];
+      const spot = $product.find(".pill-spotlight")[0];
+      const active = $product.find('.plan-pill[aria-pressed="true"]')[0];
+      if (!row || !spot || !active) return;
+      const rr = row.getBoundingClientRect();
+      const br = active.getBoundingClientRect();
+      spot.style.left = br.left - rr.left + row.scrollLeft + "px";
+      spot.style.top = br.top - rr.top + row.scrollTop + "px";
+      spot.style.width = br.width + "px";
+      spot.style.height = br.height + "px";
+      spot.style.opacity = "1";
+    }
+
+    function syncAllSpotlights() {
+      $(".product").each(function () {
+        positionSpotlight($(this));
+      });
+    }
+
+    function setPlan($product, plan, opts) {
+      opts = opts || {};
+      const animate = opts.animate === true;
+      const prev = $product.attr("data-selected-plan");
+      const changed = prev !== undefined && prev !== null && prev !== plan;
+
+      $product.attr("data-selected-plan", plan);
+      $product.find(".plan-pill").attr("aria-pressed", "false");
+      $product.find('.plan-pill[data-plan="' + plan + '"]').attr("aria-pressed", "true");
+      positionSpotlight($product);
+
+      const cents = priceFor($product, plan);
+      const $panel = $product.find(".price__panel");
+
+      function applyValues() {
+        $product.find(".js-price").text(centsToDollars(cents));
+        $product.find(".js-price-meta").text(planMeta(plan));
+      }
+
+      if (animate && changed && $panel.length) {
+        const reduceMotion =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) {
+          applyValues();
+          return;
+        }
+        $panel.removeClass("is-plan-entering");
+        $panel.addClass("is-plan-switching");
+        window.setTimeout(function () {
+          applyValues();
+          $panel.removeClass("is-plan-switching");
+          $panel.addClass("is-plan-entering");
+          window.setTimeout(function () {
+            $panel.removeClass("is-plan-entering");
+          }, 450);
+        }, 160);
+      } else {
+        applyValues();
+      }
+    }
+
+    $(function () {
+      $(".product").each(function () {
+        setPlan($(this), "one_time", { animate: false });
+      });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          syncAllSpotlights();
+          $(".pillrow").addClass("pillrow--spotlight-motion");
+        });
+      });
+      var spotlightResizeTimer;
+      $(window).on("resize", function () {
+        clearTimeout(spotlightResizeTimer);
+        spotlightResizeTimer = setTimeout(syncAllSpotlights, 100);
+      });
+
+      $(document).on("click", ".plan-pill", function () {
+        const $product = $(this).closest(".product");
+        setPlan($product, $(this).data("plan"), { animate: true });
+      });
+
+      $(document).on("click", ".js-checkout", function () {
+        const $btn = $(this);
+        const $product = $btn.closest(".product");
+        const plan = $product.attr("data-selected-plan") || "one_time";
+        const pricePlanId = pricePlanIdFor($product, plan);
+
+        if (!pricePlanId) {
+          alert("This plan is missing in the database. Add all three price plans in admin for this product.");
+          return;
+        }
+
+        $btn.prop("disabled", true);
+        $.ajax({
+          url: "{% url 'create_checkout_session' %}",
+          method: "POST",
+          contentType: "application/json",
+          data: JSON.stringify({ price_plan_id: Number(pricePlanId) }),
+        })
+          .done(function (data) {
+            if (data && data.url) {
+              window.location.href = data.url;
+            } else {
+              alert("Unexpected response from server.");
+            }
+          })
+          .fail(function (xhr) {
+            let msg = "Could not start checkout.";
+            try {
+              const body = xhr.responseJSON;
+              if (body && body.error) msg = body.error;
+            } catch (e) { /* ignore */ }
+            alert(msg);
+          })
+          .always(function () {
+            $btn.prop("disabled", false);
+          });
+      });
+    });
+  </script>
+{% endblock %}

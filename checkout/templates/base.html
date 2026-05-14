@@ -1,0 +1,540 @@
+{% load static %}
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <title>{% block title %}Blacklock{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Blacklock product checkout system.{% endblock %}" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+      :root{
+        --bg: #050505;
+        --bg-elevated: #0f0f10;
+        --panel: rgba(255,255,255,0.04);
+        --panel-2: rgba(255,255,255,0.07);
+        --border: rgba(255,255,255,0.1);
+        --text: rgba(255,255,255,0.95);
+        --muted: rgba(255,255,255,0.62);
+        --subtle: rgba(255,255,255,0.42);
+        --brand: #f97316;
+        --brand-deep: #ea580c;
+        --brand-soft: #fdba74;
+        --shadow: 0 20px 50px rgba(0,0,0,0.55);
+        --shadow-soft: 0 8px 28px rgba(0,0,0,0.28);
+        --radius: 18px;
+        --radius-sm: 12px;
+        --btn-radius: 10px;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --font-display: "Sora", var(--font-sans);
+      }
+      *{ box-sizing: border-box; }
+      html{ scroll-behavior: smooth; }
+      html,body{ height: 100%; }
+      body{
+        margin:0;
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.5;
+        letter-spacing: 0.01em;
+        -webkit-font-smoothing: antialiased;
+        background-color: var(--bg);
+        background-image: linear-gradient(180deg, #080808 0%, var(--bg) 45%, #0a0a0a 100%);
+        background-attachment: fixed;
+        color: var(--text);
+        position: relative;
+        overflow-x: hidden;
+      }
+      img, svg{ max-width: 100%; height: auto; display: block; }
+      h1, h2, h3, .font-display{
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+      }
+      a{ color: inherit; text-decoration: none; }
+      .container{
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding-left: clamp(14px, 3.5vw, 48px);
+        padding-right: clamp(14px, 3.5vw, 48px);
+        box-sizing: border-box;
+      }
+      .nav{
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 16px 16px 0;
+        background: linear-gradient(180deg, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0) 100%);
+        border: 0;
+        pointer-events: none;
+      }
+      .nav .container{
+        pointer-events: auto;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: rgba(12, 12, 14, 0.72);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.45),
+          0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      }
+      .nav__inner{
+        display:flex;
+        align-items:center;
+        justify-content: space-between;
+        padding: 4px 0;
+        gap: 16px;
+      }
+      .brand{
+        display:inline-flex;
+        align-items:center;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.08rem;
+        letter-spacing: -0.03em;
+        color: #fff;
+        transition: opacity 0.2s var(--ease-out);
+      }
+      .brand::before{
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 10px;
+        border-radius: 2px;
+        background: linear-gradient(135deg, var(--brand-soft) 0%, var(--brand-deep) 100%);
+        box-shadow: 0 0 0 3px rgba(249,115,22,0.18);
+      }
+      .brand:hover{ opacity: 0.92; }
+      .nav__links{
+        display:flex;
+        align-items:center;
+        gap: 26px;
+        color: var(--muted);
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .nav__link{
+        position: relative;
+        color: rgba(255,255,255,0.72);
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 14px;
+        transition: color 0.18s var(--ease-out);
+      }
+      .nav__link::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 2px;
+        background: var(--brand);
+        border-radius: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.22s var(--ease-out);
+      }
+      .nav__link:hover{ color: #fff; }
+      .nav__link:hover::after{ transform: scaleX(1); }
+      .nav__cta{
+        margin-left: 4px;
+        padding: 8px 18px;
+        min-height: 38px;
+        font-size: 13.5px;
+      }
+      @media (max-width: 720px){
+        .nav__link{ display: none; }
+        .nav__links{ gap: 10px; }
+      }
+      .chip{
+        display:inline-flex;
+        align-items:center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: var(--btn-radius);
+        border: 1px solid rgba(249, 115, 22, 0.22);
+        background: rgba(249, 115, 22, 0.08);
+        color: rgba(253, 186, 116, 0.95);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap: 8px;
+        padding: 11px 22px;
+        min-height: 44px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(255,255,255,0.05);
+        color: rgba(255,255,255,0.94);
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 14.5px;
+        letter-spacing: 0.005em;
+        cursor: pointer;
+        transition: transform 0.22s var(--ease-out), background 0.22s var(--ease-out), border-color 0.22s var(--ease-out), color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+        user-select: none;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 2px 10px rgba(0,0,0,0.22);
+      }
+      .btn:hover{
+        transform: translateY(-1px);
+        background: rgba(255,255,255,0.09);
+        border-color: rgba(255,255,255,0.2);
+        color: #fff;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 8px 20px rgba(0,0,0,0.3);
+      }
+      .btn:active{ transform: translateY(0); }
+      .btn:focus-visible{
+        outline: 2px solid rgba(249, 115, 22, 0.6);
+        outline-offset: 3px;
+      }
+      .btn--primary{
+        border: 1px solid rgba(0,0,0,0.18);
+        color: #150a02;
+        font-weight: 700;
+        background: linear-gradient(180deg, var(--brand-soft) 0%, var(--brand) 50%, var(--brand-deep) 100%);
+        box-shadow:
+          0 1px 0 rgba(255,255,255,0.3) inset,
+          0 10px 22px rgba(249, 115, 22, 0.3);
+      }
+      .btn--primary:hover{
+        color: #150a02;
+        background: linear-gradient(180deg, #ffd0a8 0%, #fb923c 50%, #f97316 100%);
+        border-color: rgba(0,0,0,0.22);
+        box-shadow:
+          0 1px 0 rgba(255,255,255,0.34) inset,
+          0 14px 30px rgba(249, 115, 22, 0.4);
+      }
+      .btn--primary:active{
+        background: linear-gradient(180deg, var(--brand) 0%, var(--brand-deep) 100%);
+      }
+      .btn--ghost{
+        background: transparent;
+        border-color: rgba(255,255,255,0.18);
+      }
+      .btn--sm{
+        padding: 8px 16px;
+        min-height: 38px;
+        font-size: 13.5px;
+      }
+      main{
+        padding: 32px 0 72px;
+        padding-top: calc(32px + 64px + 12px);
+      }
+      .panel{
+        border: 1px solid var(--border);
+        background: var(--panel);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .panel__inner{ padding: 18px; }
+      .muted{ color: var(--muted); }
+      .subtle{ color: var(--subtle); }
+      .grid{
+        display:grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+      }
+      .toast-wrap{
+        display:flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 0 0 18px;
+      }
+      .toast{
+        border: 1px solid rgba(255,255,255,0.12);
+        background: rgba(18, 18, 20, 0.85);
+        backdrop-filter: blur(12px);
+        border-radius: var(--radius-sm);
+        padding: 14px 16px;
+        font-size: 14px;
+        color: var(--text);
+        box-shadow: var(--shadow-soft);
+      }
+      .toast--success{ border-color: rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); }
+      .toast--error{ border-color: rgba(248,113,113,0.35); }
+
+      .site-footer{
+        position: relative;
+        margin-top: 88px;
+        padding: 64px 0 24px;
+        color: rgba(255,255,255,0.72);
+        background:
+          radial-gradient(60% 80% at 8% 0%, rgba(249,115,22,0.10) 0%, rgba(249,115,22,0) 70%),
+          linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 100%);
+        border-top: 1px solid rgba(255,255,255,0.06);
+      }
+      .site-footer::before{
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: 6%;
+        right: 6%;
+        height: 1px;
+        background: linear-gradient(90deg,
+          rgba(255,255,255,0) 0%,
+          rgba(249,115,22,0.55) 50%,
+          rgba(255,255,255,0) 100%);
+      }
+      .site-footer__top{
+        display: grid;
+        grid-template-columns: 1.1fr 1.6fr;
+        gap: 56px;
+        padding-bottom: 44px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .site-footer__brand .brand{ font-size: 1.2rem; }
+      .site-footer__tag{
+        margin: 14px 0 0;
+        color: rgba(255,255,255,0.68);
+        font-size: 14px;
+        line-height: 1.65;
+        max-width: 38ch;
+      }
+      .site-footer__signals{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+        margin-top: 18px;
+        color: var(--subtle);
+        font-size: 12.5px;
+        letter-spacing: 0.02em;
+      }
+      .site-footer__signals span[aria-hidden]{
+        color: rgba(255,255,255,0.22);
+      }
+      .site-footer__cols{
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 36px;
+      }
+      .site-footer__col{
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 14px;
+      }
+      .site-footer__heading{
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #fff;
+        margin-bottom: 2px;
+      }
+      .site-footer__col a{
+        color: rgba(255,255,255,0.7);
+        transition: color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+        width: fit-content;
+      }
+      .site-footer__col a:hover{
+        color: #fff;
+        transform: translateX(2px);
+      }
+      .site-footer__line{
+        color: rgba(255,255,255,0.55);
+      }
+      .site-footer__base{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 24px;
+        font-size: 12.5px;
+        color: var(--subtle);
+      }
+      .site-footer__legal{
+        display: flex;
+        gap: 22px;
+      }
+      .site-footer__legal a{
+        color: var(--subtle);
+        transition: color 0.18s var(--ease-out);
+      }
+      .site-footer__legal a:hover{ color: #fff; }
+      @media (max-width: 900px){
+        .site-footer{ padding: 48px 0 24px; }
+        .site-footer__top{
+          grid-template-columns: 1fr;
+          gap: 36px;
+          padding-bottom: 32px;
+        }
+        .site-footer__cols{
+          grid-template-columns: repeat(2, 1fr);
+          gap: 28px;
+        }
+        .site-footer__base{
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+          margin-top: 20px;
+        }
+      }
+      @media (max-width: 560px){
+        .site-footer__cols{ grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 820px){
+        .container{
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+        .nav{ padding: 12px 12px 0; }
+        .nav .container{
+          padding: 10px 14px;
+          border-radius: 18px;
+        }
+        main{
+          padding: 18px 0 40px;
+          padding-top: calc(18px + 58px + 12px);
+        }
+      }
+      @media (max-width: 480px){
+        .nav .container{ padding: 8px 12px; }
+        .brand{ font-size: 1rem; }
+        .brand::before{ width: 7px; height: 7px; margin-right: 8px; }
+        .nav__cta{
+          padding: 7px 14px;
+          min-height: 36px;
+          font-size: 13px;
+        }
+        main{ padding-top: calc(18px + 54px + 8px); }
+      }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container">
+        <div class="nav__inner">
+          <a class="brand" href="{% url 'home' %}">Blacklock</a>
+          <nav class="nav__links" aria-label="Primary">
+            <a class="nav__link" href="{% url 'home' %}#features">Features</a>
+            <a class="nav__link" href="{% url 'home' %}#pricing">Pricing</a>
+            <a class="nav__link" href="{% url 'home' %}#faq">FAQ</a>
+            <a class="btn btn--primary nav__cta" href="{% url 'home' %}#pricing">Get started</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        {% if messages %}
+          <div class="toast-wrap" role="status" aria-live="polite">
+            {% for message in messages %}
+              <div class="toast {% if message.tags %}toast--{{ message.tags }}{% endif %}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    {% block footer %}
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__top">
+            <div class="site-footer__brand">
+              <a class="brand" href="{% url 'home' %}">Blacklock</a>
+              <p class="site-footer__tag">
+                Premium digital products with flexible billing — buy outright,
+                pay monthly, or save with annual.
+              </p>
+              <div class="site-footer__signals">
+                <span>Encrypted checkout</span>
+                <span aria-hidden="true">·</span>
+                <span>Instant access</span>
+                <span aria-hidden="true">·</span>
+                <span>Cancel anytime</span>
+              </div>
+            </div>
+
+            <div class="site-footer__cols">
+              <div class="site-footer__col">
+                <span class="site-footer__heading">Product</span>
+                <a href="{% url 'home' %}#features">Features</a>
+                <a href="{% url 'home' %}#pricing">Pricing</a>
+                <a href="{% url 'home' %}#faq">FAQ</a>
+              </div>
+              <div class="site-footer__col">
+                <span class="site-footer__heading">Company</span>
+                <a href="{% url 'home' %}#features">About</a>
+                <a href="{% url 'home' %}#pricing">Get started</a>
+                <a href="mailto:hello@blacklock.app">Contact</a>
+              </div>
+              <div class="site-footer__col">
+                <span class="site-footer__heading">Get in touch</span>
+                <a href="mailto:support@blacklock.app">support@blacklock.app</a>
+                <span class="site-footer__line">Auckland, NZ</span>
+                <span class="site-footer__line">Mon–Fri · 9am–5pm NZT</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer__base">
+            <span>© {% now "Y" %} Blacklock. All rights reserved.</span>
+            <nav class="site-footer__legal" aria-label="Legal">
+              <a href="{% url 'home' %}#faq">Terms</a>
+              <a href="{% url 'home' %}#faq">Privacy</a>
+              <a href="{% url 'home' %}#faq">Cookies</a>
+            </nav>
+          </div>
+        </div>
+      </footer>
+    {% endblock %}
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script>
+      // CSRF support for jQuery AJAX (Django default)
+      function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+          const cookies = document.cookie.split(';');
+          for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+              cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+              break;
+            }
+          }
+        }
+        return cookieValue;
+      }
+      const csrftoken = getCookie('csrftoken');
+      $.ajaxSetup({
+        beforeSend: function(xhr, settings) {
+          const safeMethod = /^(GET|HEAD|OPTIONS|TRACE)$/.test(settings.type);
+          if (!safeMethod && !this.crossDomain) {
+            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+          }
+        }
+      });
+    </script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
