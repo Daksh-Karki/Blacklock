@@ -1,4 +1,4 @@
-# Blacklock — Django + jQuery + Stripe Checkout
+# Blacklock 
 
 A small, polished subscription storefront. Each product offers **three billing plans** (one-time, monthly, yearly). Customers pick a plan, hit **Checkout**, and pay through hosted **Stripe Checkout**. Successful payments are recorded in the database via **signed Stripe webhooks** with full idempotency.
 
